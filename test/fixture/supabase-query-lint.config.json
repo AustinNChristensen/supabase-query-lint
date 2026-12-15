@@ -1,0 +1,6 @@
+{
+  "include": ["src"],
+  "tenantColumn": "org_id",
+  "tenantTables": ["invoices", "customers"],
+  "paths": { "@/": "src/" }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "supabase-query-lint",
+  "version": "0.1.0",
+  "description": "Finds Supabase query mistakes that mocked tests cannot see: N+1 queries, swallowed errors, reads silently cut at 1,000 rows, missing tenant filters, .or() filter injection and upserts with no usable unique index. Ships pgFilter, a safe builder for PostgREST filter text.",
+  "license": "UNLICENSED",
+  "author": "Austin Christensen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AustinNChristensen/supabase-query-lint.git"
+  },
+  "homepage": "https://github.com/AustinNChristensen/supabase-query-lint#readme",
+  "bugs": {
+    "url": "https://github.com/AustinNChristensen/supabase-query-lint/issues"
+  },
+  "type": "module",
+  "bin": {
+    "supabase-query-lint": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./filter": {
+      "types": "./dist/filter.d.ts",
+      "default": "./dist/filter.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint.d.ts",
+      "default": "./dist/eslint.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": [
+    "supabase",
+    "postgrest",
+    "lint",
+    "eslint",
+    "eslint-plugin",
+    "static-analysis",
+    "n+1",
+    "sql-injection",
+    "multi-tenant"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
