@@ -1,8 +1,8 @@
 {
   "name": "supabase-query-lint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds Supabase query mistakes that mocked tests cannot see: N+1 queries, swallowed errors, reads silently cut at 1,000 rows, missing tenant filters, .or() filter injection and upserts with no usable unique index. Ships pgFilter, a safe builder for PostgREST filter text.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Austin Christensen",
   "repository": {
     "type": "git",
